@@ -1,5 +1,4 @@
 def window_sums(counts, k):
-    # Tổng của mọi cửa sổ k giờ liên tiếp bằng cửa sổ trượt.
     if k <= 0:
         raise ValueError("k phải lớn hơn 0")
     if k > len(counts):
@@ -7,19 +6,16 @@ def window_sums(counts, k):
     total = sum(counts[:k])
     result = [total]
     for i in range(k, len(counts)):
-        # Cộng giờ mới vào và trừ giờ vừa rời khỏi cửa sổ.
         total += counts[i] - counts[i - k]
         result.append(total)
     return result
 
 
 def moving_average(counts, k):
-    # Trung bình trượt: mỗi tổng cửa sổ chia cho k.
     return [total / k for total in window_sums(counts, k)]
 
 
 def average_line(counts, k):
-    # Dòng số liệu cho biểu đồ, mỗi giá trị một chữ số thập phân.
     averages = moving_average(counts, k)
     if not averages:
         return f"TB {k} giờ: (không đủ dữ liệu)"
